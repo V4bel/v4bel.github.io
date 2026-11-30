@@ -5,6 +5,7 @@ date: 2026-11-30
 categories: linux
 lang: en
 description: "A case study of Ikotas Labs and CVE-2026-99288 (NoisyTCP)"
+image: /assets/images/independent2credit/og.png
 ---
 
 <figure class="i2c-logo">
