@@ -1,0 +1,48 @@
+---
+layout: default
+---
+<section class="hero wrap">
+  {%- if site.hero.eyebrow %}
+  <div class="eyebrow"><span class="pulse" aria-hidden="true"></span>{{ site.hero.eyebrow }}</div>
+  {%- endif %}
+  <h1 class="hero-title">{{ site.hero.title | default: site.title }}</h1>
+  {%- if site.hero.subtitle %}
+  <p class="hero-sub">{{ site.hero.subtitle | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+  {%- endif %}
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">About &amp; CVEs</a>
+    <a class="btn" href="https://github.com/{{ site.github_username }}">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+
+<section class="wrap writing" aria-labelledby="writing-title">
+  <div class="section-head">
+    <h2 id="writing-title">Writing</h2>
+    <span class="section-count">{{ site.posts.size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</span>
+  </div>
+
+  {%- assign _prev_year = '' %}
+  <div class="post-list">
+    {%- for post in site.posts %}
+    {%- assign _year = post.date | date: '%Y' %}
+    {%- if _year != _prev_year %}
+    <div class="year-label">{{ _year }}</div>
+    {%- assign _prev_year = _year %}
+    {%- endif %}
+    {%- capture _mins %}{% include reading-time.html html=post.content %}{% endcapture %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <div class="meta">
+        {%- for c in post.categories %}<span class="tag">{{ c }}</span>{% endfor %}
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>{{ _mins }} min read</span>
+      </div>
+      <h3 class="post-card-title">{{ post.title | escape }}</h3>
+      <p class="post-card-excerpt">{% if post.description %}{{ post.description | escape }}{% else %}{% include excerpt.html html=post.content words=60 %}{% endif %}</p>
+      <span class="post-card-cta">Read article <span aria-hidden="true">→</span></span>
+    </a>
+    {%- endfor %}
+  </div>
+</section>
+
+{{ content }}

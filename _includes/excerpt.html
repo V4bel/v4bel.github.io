@@ -1,0 +1,8 @@
+{%- assign _words = include.words | default: 40 -%}
+{%- assign _parts = include.html | split: '<p>' -%}
+{%- if _parts.size > 1 -%}
+  {%- assign _first = _parts[1] | split: '</p>' | first -%}
+{%- else -%}
+  {%- assign _first = include.html -%}
+{%- endif -%}
+{{- _first | strip_html | normalize_whitespace | truncatewords: _words -}}

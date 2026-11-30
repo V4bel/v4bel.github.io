@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="page page-{{ page.url | slugify | default: 'index' }} wrap">
+  {%- if page.title %}
+  <header class="page-header">
+    <h1 class="page-title">{{ page.title | escape }}</h1>
+    {%- if page.subtitle %}<p class="page-sub">{{ page.subtitle }}</p>{% endif %}
+  </header>
+  {%- endif %}
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

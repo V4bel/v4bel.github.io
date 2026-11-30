@@ -1,0 +1,47 @@
+---
+layout: default
+---
+{%- capture _mins %}{% include reading-time.html html=content %}{% endcapture -%}
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<article class="post">
+  <div class="post-grid wrap-wide">
+    <div class="post-main">
+      <a class="back-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All writing</a>
+      <header class="post-header">
+        <div class="meta">
+          {%- for c in page.categories %}<span class="tag">{{ c }}</span>{% endfor %}
+          <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ _mins }} min read</span>
+        </div>
+        <h1 class="post-title">{{ page.title | escape }}</h1>
+        <div class="byline">
+          <span class="avatar" aria-hidden="true">v4</span>
+          <span class="byline-name">{{ page.author | default: site.author }}</span>
+          <a class="byline-handle" href="https://github.com/{{ site.github_username }}">@{{ site.github_username | downcase }}</a>
+        </div>
+      </header>
+
+      <details class="toc-inline" hidden>
+        <summary>On this page</summary>
+        <nav class="toc-list" aria-label="Table of contents"></nav>
+      </details>
+
+      <div class="prose">
+        {{ content }}
+      </div>
+
+      <footer class="post-end">
+        <a class="back-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> All writing</a>
+        <a class="to-top" href="#main">Back to top <span aria-hidden="true">↑</span></a>
+      </footer>
+    </div>
+
+    <aside class="toc-side" hidden>
+      <div class="toc-side-inner">
+        <div class="toc-title">On this page</div>
+        <nav class="toc-list" aria-label="Table of contents"></nav>
+      </div>
+    </aside>
+  </div>
+</article>

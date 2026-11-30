@@ -1,11 +1,30 @@
 title: Project V4bel
-description: ""
+author: Hyunwoo Kim
+description: "Hyunwoo Kim (@v4bel) — independent vulnerability researcher. Linux kernel, KVM and Android security."
 url: "https://v4bel.github.io"
 baseurl: ""
-github_username: v4bel
+github_username: V4bel
+lang: en
 
-remote_theme: "jekyll/minima"
+hero:
+  eyebrow: "Independent vulnerability researcher"
+  title: "Hyunwoo Kim"
+  subtitle: "Linux kernel, KVM and Android security research. Discovered [Dirty Frag](https://github.com/V4bel/dirtyfrag), [ITScape](https://github.com/V4bel/ITScape), [Januscape](https://github.com/V4bel/Januscape), [Zapscape](https://github.com/V4bel/Zapscape), [Infinity Core](https://github.com/V4bel/InfinityCore) and [NoisyTCP](https://github.com/V4bel/NoisyTCP)."
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
 future: true
 plugins:
   - jekyll-feed
-  - jekyll-remote-theme
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

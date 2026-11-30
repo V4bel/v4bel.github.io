@@ -4,11 +4,6 @@ title: About
 permalink: /about/
 ---
 
-<style>
-h4 + h5, ul + h5 { margin-top: 0.7em !important; }
-h4 { margin-bottom: 0.3em !important; }
-</style>
-
 I'm Hyunwoo Kim (@v4bel), an independent vulnerability researcher.
 
 #### Awards

@@ -1,0 +1,9 @@
+{%- assign _chunks = include.html | split: '<pre' -%}
+{%- assign _words = 0 -%}
+{%- for _c in _chunks -%}
+  {%- if forloop.first -%}{%- assign _t = _c -%}{%- else -%}{%- assign _t = _c | split: '</pre>' | last -%}{%- endif -%}
+  {%- assign _n = _t | strip_html | number_of_words -%}
+  {%- assign _words = _words | plus: _n -%}
+{%- endfor -%}
+{%- assign _min = _words | divided_by: 200 | at_least: 1 -%}
+{{- _min -}}
