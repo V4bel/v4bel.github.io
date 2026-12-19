@@ -22,6 +22,7 @@ I'm Hyunwoo Kim (@v4bel), an independent vulnerability researcher.
 - **CVE-2026-21048/SVE-2026-1650** (Samsung Galaxy libimagecodec.media.quram.so 0-click Out-Of-Bounds Write)
 - **CVE-2026-21049/SVE-2026-1820** (Samsung Galaxy libpadm.so Out-Of-Bounds Write)
 - **CVE-2026-57554** (Qualcomm FastRPC Use-After-Free)
+- **CVE-2026-7478** (ARM Mali GPU Use-After-Free)
 - **...**
 
 ##### KVM
